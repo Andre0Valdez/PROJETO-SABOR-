@@ -1,0 +1,154 @@
+/* =========================================================
+   Saborê — Componentes reutilizáveis
+   ========================================================= */
+
+/* ---------- Casca do app ---------- */
+.app {
+  max-width: var(--largura-app);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--cor-superficie);
+  position: relative;
+  padding-bottom: calc(var(--altura-tabbar) + var(--esp-4));
+}
+@media (min-width: 600px) {
+  body { padding: var(--esp-5) 0; }
+  .app { min-height: calc(100vh - 48px); border-radius: var(--raio-lg); box-shadow: var(--sombra); overflow: hidden; }
+}
+.tela { padding: var(--esp-4); }
+
+/* ---------- Barra superior das telas ---------- */
+.topo {
+  display: flex; align-items: center; gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-4);
+  border-bottom: 1px solid var(--cor-divisoria);
+  position: sticky; top: 0; background: var(--cor-superficie); z-index: 5;
+}
+.topo h1 { font-size: var(--texto-lg); margin: 0; flex: 1; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  min-height: var(--toque-min);
+  padding: var(--esp-3) var(--esp-5);
+  border-radius: var(--raio-pill);
+  border: 2px solid transparent;
+  font-weight: 600; text-decoration: none;
+}
+.btn-primario { background: var(--cor-primaria); color: #fff; }
+.btn-primario:hover { background: var(--cor-primaria-escura); }
+.btn-secundario { background: var(--cor-superficie); color: var(--cor-primaria); border-color: var(--cor-primaria); }
+.btn-bloco { width: 100%; }
+
+.btn-icone {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--toque-min); height: var(--toque-min);
+  border: none; background: transparent; border-radius: var(--raio-pill);
+  color: var(--cor-texto);
+}
+.btn-icone:hover { background: var(--cor-primaria-clara); }
+.btn-icone[aria-pressed="true"] { color: var(--cor-erro); }
+.icone { width: 24px; height: 24px; flex: none; }
+
+/* ---------- Campo de busca ---------- */
+.campo-busca {
+  display: flex; align-items: center; gap: var(--esp-2);
+  width: 100%; min-height: 48px;
+  padding: 0 var(--esp-4);
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio-pill);
+  color: var(--cor-texto-suave); text-decoration: none;
+}
+.campo-busca input { border: none; outline: none; flex: 1; min-height: 44px; background: transparent; }
+
+/* ---------- Chips (filtros, categorias) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--esp-1);
+  min-height: var(--toque-min);
+  padding: var(--esp-2) var(--esp-4);
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio-pill);
+  background: var(--cor-superficie);
+  color: var(--cor-texto); text-decoration: none; font-size: var(--texto-sm);
+}
+/* selecionado: cor + borda + ✓ (não depende só da cor) */
+.chip[aria-pressed="true"] {
+  background: var(--cor-primaria-clara);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria-escura); font-weight: 600;
+}
+.chip[aria-pressed="true"]::before { content: "✓"; }
+
+/* ---------- Card de restaurante ---------- */
+.card-rest {
+  display: flex; gap: var(--esp-3);
+  padding: var(--esp-3);
+  border: 1px solid var(--cor-divisoria);
+  border-radius: var(--raio-md);
+  background: var(--cor-superficie);
+  position: relative;
+}
+.card-rest + .card-rest { margin-top: var(--esp-3); }
+.card-rest__foto {
+  width: 88px; height: 88px; flex: none;
+  border-radius: var(--raio-sm);
+  object-fit: cover;
+}
+.card-rest__corpo { flex: 1; min-width: 0; }
+.card-rest__nome { font-size: var(--texto-md); margin: 0 0 2px; }
+/* o link cobre o card todo, mas o botão de favoritar continua clicável */
+.card-rest__link { color: var(--cor-texto); text-decoration: none; }
+.card-rest__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--raio-md); }
+.card-rest__link:focus-visible::after { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+.card-rest__link:focus-visible { outline: none; }
+.card-rest .btn-icone { position: relative; z-index: 1; align-self: flex-start; }
+.meta { font-size: var(--texto-sm); color: var(--cor-texto-suave); margin: 0; }
+.meta + .meta { margin-top: 2px; }
+
+/* Foto placeholder (até a equipe colocar fotos reais) */
+.foto-placeholder {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(135deg, var(--cor-primaria-escura), var(--cor-primaria));
+  color: #fff; font-weight: 700; font-size: var(--texto-xs); padding: var(--esp-1);
+}
+
+/* ---------- Nota em estrelas ---------- */
+.nota { display: inline-flex; align-items: center; gap: 4px; color: var(--cor-estrela); font-weight: 700; font-size: var(--texto-sm); }
+.nota .icone { width: 16px; height: 16px; }
+.nota__qtd { color: var(--cor-texto-suave); font-weight: 400; }
+
+.status-aberto { color: var(--cor-sucesso); font-weight: 600; }
+.status-fechado { color: var(--cor-erro); font-weight: 600; }
+
+/* ---------- Seções ---------- */
+.secao { margin-top: var(--esp-5); }
+.secao__cab { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-2); }
+.secao__cab a { font-size: var(--texto-sm); font-weight: 600; min-height: var(--toque-min); display: inline-flex; align-items: center; }
+
+/* ---------- Barra de abas inferior ---------- */
+.tabbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: var(--largura-app);
+  height: var(--altura-tabbar);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--cor-superficie);
+  border-top: 1px solid var(--cor-divisoria);
+  z-index: 10;
+}
+.tabbar a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--cor-texto-suave); text-decoration: none; font-size: var(--texto-xs);
+}
+.tabbar a[aria-current="page"] { color: var(--cor-primaria); font-weight: 700; }
+.tabbar a[aria-current="page"] .icone { stroke-width: 2.5; }
+
+/* ---------- Tela "em construção" ---------- */
+.em-construcao { text-align: center; padding: var(--esp-6) var(--esp-4); }
+.em-construcao .etiqueta {
+  display: inline-block; padding: var(--esp-1) var(--esp-3);
+  background: var(--cor-primaria-clara); color: var(--cor-primaria-escura);
+  border-radius: var(--raio-pill); font-size: var(--texto-xs); font-weight: 700;
+  margin-bottom: var(--esp-3);
+}
