@@ -6,10 +6,11 @@ Migração de compatibilidade do protótipo acadêmico V1 para React 19.
 Instale Node.js 22 (ou versão compatível com Vite 6). Abra esta pasta no VS Code e execute:
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm run build
+npm run preview
 ```
-Abra o endereço apresentado no terminal (normalmente http://localhost:5173).
+Abra o endereço apresentado no terminal (normalmente http://localhost:4173).
 Para gerar a versão de produção: `npm run build`. Para visualizá-la: `npm run preview`.
 
 ## Estrutura
